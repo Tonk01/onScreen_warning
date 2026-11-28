@@ -3,22 +3,7 @@
 import { useEffect, useState } from "react";
 import { Alert } from "@/types/alert";
 
-function getAffectedLines(alert: Alert): string[] {
-  if (alert.affects.lines.length > 0) {
-    return alert.affects.lines.map((line) => line.split(":").pop())
-    .filter((line): line is string => Boolean (line));
-  }
-
-  return alert.affects.journeys.map((journey) => {
-    const journeyId = journey.split(":").pop();
-
-    if (!journeyId) {
-      return null;
-    }
-    return journeyId.split("-")[0];
-  }).filter((line): line is string => Boolean(line))
-}
-
+/* Helper functions */
 function formatDateTime(value: string | null): string {
   if (!value) {
     return "N/A";
@@ -34,6 +19,33 @@ function formatDateTime(value: string | null): string {
   }).format(new Date(value));
 }
 
+function getAffectedLines(alert: Alert): string[] {
+  if (alert.affects.lines.length > 0) {
+    return [
+        ...new Set(
+          alert.affects.lines.map((line) => line.split(":").pop())
+          .filter((line): line is string => Boolean(line))
+      ),
+    ];
+  }
+
+  return [
+    ...new Set(
+      alert.affects.journeys.map((journey) => {
+        const journeyId = journey.split(":").pop();
+
+        if (!journeyId) {
+          return null;
+        }
+
+        return journeyId.split("-")[0];
+        })
+        .filter((line): line is string => Boolean(line))
+      ),
+    ];
+  }
+
+/* Variables  */
 export default function Home() {
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const [expandedAlertId, setExpandedAlertId] = useState<string | null>(null);
@@ -42,7 +54,7 @@ export default function Home() {
   const [storageLoaded, setStorageLoaded] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
 
-
+/* Load dismissed alerts */
   useEffect(() => {
     const storedDismissed = localStorage.getItem("dismissedAlerts");
 
@@ -61,6 +73,7 @@ export default function Home() {
     setStorageLoaded(true);
   }, []);
 
+/* Save dismissed alerts */
  useEffect(() => {
   if (!storageLoaded) {
     return;
@@ -68,7 +81,7 @@ export default function Home() {
   localStorage.setItem("dismissedAlerts", JSON.stringify(dismissedAlertIds));
  }, [dismissedAlertIds, storageLoaded]);
 
-
+/* Fetch alerts */
   useEffect(() => {
     fetch("http://127.0.0.1:8000/alerts")
     .then((response) => {
@@ -80,6 +93,7 @@ export default function Home() {
     .then((data) => setAlerts(data));
   }, []);
 
+/* Alert actions */
   function dismissAlerts(alertId: string) {
     setDismissedAlerts((current) => [...current, alertId]);
     setExpandedAlertId(null);
@@ -90,11 +104,14 @@ export default function Home() {
     setExpandedAlertId(null);
   }
 
+/* Filter alerts */
+
   const activeAlerts = alerts.filter((alert) => !dismissedAlertIds.includes(alert.id));
   const dismissedAlerts = alerts.filter((alert) => dismissedAlertIds.includes(alert.id));
 
   const displayedAlerts = view === "active" ? activeAlerts : dismissedAlerts;
 
+/* Main page */
   return (
       <main>
         <h1> OnScreen </h1>
