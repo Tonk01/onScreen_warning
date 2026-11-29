@@ -8,4 +8,10 @@ The purpose of this project is to collect and aggregate service disruption alert
 
 ## TODO: 
 
-Improve alert and UI
+"Henter trafikkmeldinger..." change
+Potential UI changes & get second opinions
+Include Tram & Train alerts.
+"Linje" searches
+Favorite "Linje" to avoid spamming with unessecery alerts
+
+Future downloadable app & alert ping/notification
