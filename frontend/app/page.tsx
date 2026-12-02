@@ -56,6 +56,7 @@ export default function Home() {
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showLoading, setShowLoading] = useState(false);
 
 /* Load dismissed alerts */
   useEffect(() => {
@@ -75,6 +76,18 @@ export default function Home() {
 
     setStorageLoaded(true);
   }, []);
+
+  useEffect(() => {
+    if (!loading || alerts.length > 0) {
+      setShowLoading(false);
+      return
+    }
+    const timeout = setTimeout(() => {
+      setShowLoading(true);
+    }, 500);
+
+    return () => clearTimeout(timeout);
+  }, [loading, alerts.length]);
 
 /* Save dismissed alerts */
  useEffect(() => {
@@ -141,7 +154,7 @@ export default function Home() {
           </button>
         </div>
 
-       {loading && <p> Henter trafikkmeldinger... </p>}
+       {showLoading && <p> Henter trafikkmeldinger... </p>}
        {error && <p role="alert">{error}</p>}
 
        {!loading && !error && displayedAlerts.length === 0 && (
