@@ -82,24 +82,9 @@
       "publicCode": "100"
     },
     {
-      "id": "NWM:FlexibleLine:08c749cf-50a3-4cb9-a3a6-81c64af4bf86",
-      "name": "Myrkdalen - Flåm",
-      "publicCode": null
-    },
-    {
-      "id": "NWM:FlexibleLine:49e381c8-b3f7-4ba2-a491-14a5e09c831d",
-      "name": "Voss-Myrkdalen",
-      "publicCode": null
-    },
-    {
       "id": "TTS:Line:ff9ac5fd-1a10-48a9-b6c0-4d2117f9e3fd",
       "name": "Harstad-Evenes lufthavn",
       "publicCode": "FB81"
-    },
-    {
-      "id": "NWM:FlexibleLine:8a164c44-d523-4290-81c6-96dea30b0399",
-      "name": "Stalheim-Myrkdalen",
-      "publicCode": null
     },
     {
       "id": "BEF:Line:4fbff245-f689-41ff-9f2b-3f19c7228452",
@@ -165,31 +150,6 @@
       "id": "BFO:Line:364ee089-185b-4d84-93a2-2b5b9eed4edb",
       "name": "Rv. 19 Moss-Horten",
       "publicCode": "1000"
-    },
-    {
-      "id": "NWB:Line:02cd6bd7-d4e7-472f-b5f8-8beff5425948",
-      "name": "Flåm-Aurland Shuttle",
-      "publicCode": null
-    },
-    {
-      "id": "NWB:Line:44942bdc-34ea-401b-ac9d-0561e8b56621",
-      "name": "Stegastein viewpoint & Mt. Prest",
-      "publicCode": null
-    },
-    {
-      "id": "NWB:Line:452c0411-0df8-4b3b-9f3b-113d6d7fdb80",
-      "name": "Flåm-Aurland-Vassbygdi-Østerbø",
-      "publicCode": null
-    },
-    {
-      "id": "NWB:Line:fe413f4b-8db5-4880-904a-e7540d67fe81",
-      "name": "Flåm-Gudvangen Shuttle",
-      "publicCode": null
-    },
-    {
-      "id": "SJV:Line:0ff9f2b9-fbe5-4761-8a29-8813be35efaa",
-      "name": "Stockholm-Narvik (-Luleå)",
-      "publicCode": null
     },
     {
       "id": "SJV:Line:8ca80b34-505a-4d76-b047-58b01590d0e1",
@@ -652,16 +612,6 @@
       "publicCode": "240"
     },
     {
-      "id": "VIL:Line:237c07eb-73ec-4502-9b48-f6cce662c7b1",
-      "name": "Hafjellbussen",
-      "publicCode": null
-    },
-    {
-      "id": "VIL:Line:74f92804-8e7a-4b0f-9668-6bd9ddd5f68d",
-      "name": "Gondol vinter",
-      "publicCode": null
-    },
-    {
       "id": "SNT:Line:15931205-7b69-51de-bac7-18d4acc5c6f5",
       "name": "Hamburg Hbf",
       "publicCode": "IC"
@@ -692,11 +642,6 @@
       "publicCode": "915"
     },
     {
-      "id": "BAR:Line:5979af9f-9568-4dc3-8910-77978b45cc65",
-      "name": "Aurora Express Tromsø - Rovaniemi / Rovaniemi - Tromsø",
-      "publicCode": null
-    },
-    {
       "id": "BAR:Line:b768dc8d-59c2-49f1-8a9b-7b87ac6144de",
       "name": "Arctic Route Tromsø - Skjervøy / Skjervøy - Tromsø",
       "publicCode": "919"
@@ -705,46 +650,6 @@
       "id": "ULR:Line:0e2a2c74-7fc1-458a-99bd-8ff693934447",
       "name": "Ulriken",
       "publicCode": "ULR"
-    },
-    {
-      "id": "FJL:Line:BGO-HIR",
-      "name": "Bergen-Hirtshals",
-      "publicCode": null
-    },
-    {
-      "id": "FJL:Line:BGO-KRS",
-      "name": "Bergen-Kristiansand",
-      "publicCode": null
-    },
-    {
-      "id": "FJL:Line:BGO-SVG",
-      "name": "Bergen-Stavanger",
-      "publicCode": null
-    },
-    {
-      "id": "FJL:Line:HIR-BGO",
-      "name": "Hirtshals-Bergen",
-      "publicCode": null
-    },
-    {
-      "id": "FJL:Line:HIR-KRS",
-      "name": "Hirtshals-Kristiansand",
-      "publicCode": null
-    },
-    {
-      "id": "FJL:Line:KRS-BGO",
-      "name": "Kristiansand-Bergen",
-      "publicCode": null
-    },
-    {
-      "id": "FJL:Line:KRS-HIR",
-      "name": "Kristiansand-Hirtshals",
-      "publicCode": null
-    },
-    {
-      "id": "FJL:Line:SVG-BGO",
-      "name": "Stavanger-Bergen",
-      "publicCode": null
     },
     {
       "id": "TEL:FlexibleLine:76aef7ad-5fde-4475-be35-4de886e3753e",
@@ -5082,11 +4987,6 @@
       "publicCode": "1024"
     },
     {
-      "id": "HOG:Line:eca84670-999b-4a4c-b97b-0448c45d3038",
-      "name": "Lauvvik -Oanes",
-      "publicCode": null
-    },
-    {
       "id": "INN:FlexibleLine:1101",
       "name": "Bestillingsrute Ring - Moelv",
       "publicCode": "1101"
@@ -9392,11 +9292,6 @@
       "publicCode": "VY170"
     },
     {
-      "id": "VYX:Line:150834f5-2e5d-4266-9d6a-fccf9aae31e8",
-      "name": "M/B Bitihorn",
-      "publicCode": null
-    },
-    {
       "id": "VYX:Line:162",
       "name": "VY148 Ålesund-Oslo",
       "publicCode": "VY148"
@@ -9505,11 +9400,6 @@
       "id": "VYX:Line:99",
       "name": "S55 Shuttle Oslo lufthavn",
       "publicCode": "S55"
-    },
-    {
-      "id": "BRA:Line:27_6670",
-      "name": "Oscarsborg",
-      "publicCode": null
     },
     {
       "id": "BRA:Line:4_6001",
@@ -16502,521 +16392,6 @@
       "publicCode": "FLY2"
     },
     {
-      "id": "AVI:Line:DX_EVE-OLA",
-      "name": "Harstad/Narvik-Ørland",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DX_OSL-FRO",
-      "name": "Oslo-Florø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DX_OSL-OLA",
-      "name": "Oslo-Ørland",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DX_OSL-RRS",
-      "name": "Oslo-Røros",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DX_OSL-SRP",
-      "name": "Oslo-Stord",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_BGO-TRD",
-      "name": "Bergen-Trondheim",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-AES",
-      "name": "Oslo-Ålesund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-ALF",
-      "name": "Oslo-Alta",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-BDU",
-      "name": "Oslo-Bardufoss",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-BGO",
-      "name": "Oslo-Bergen",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-BOO",
-      "name": "Oslo-Bodø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-EVE",
-      "name": "Oslo-Harstad/Narvik",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-HAU",
-      "name": "Oslo-Haugesund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-KKN",
-      "name": "Oslo-Kirkenes",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-KRS",
-      "name": "Oslo-Kristiansand",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-LKL",
-      "name": "Oslo-Lakselv",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-LYR",
-      "name": "Oslo-Longyearbyen",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-MOL",
-      "name": "Oslo-Molde",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-SVG",
-      "name": "Oslo-Stavanger",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-TOS",
-      "name": "Oslo-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:DY_OSL-TRD",
-      "name": "Oslo-Trondheim",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:LTR_BOO-VRY",
-      "name": "Bodø-Værøy",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_BGO-TRD",
-      "name": "Bergen-Trondheim",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-AES",
-      "name": "Oslo-Ålesund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-ALF",
-      "name": "Oslo-Alta",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-BGO",
-      "name": "Oslo-Bergen",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-BOO",
-      "name": "Oslo-Bodø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-EVE",
-      "name": "Oslo-Harstad/Narvik",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-HAU",
-      "name": "Oslo-Haugesund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-KKN",
-      "name": "Oslo-Kirkenes",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-KRS",
-      "name": "Oslo-Kristiansand",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-KSU",
-      "name": "Oslo-Kristiansund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-LYR",
-      "name": "Oslo-Longyearbyen",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-SVG",
-      "name": "Oslo-Stavanger",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-TOS",
-      "name": "Oslo-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_OSL-TRD",
-      "name": "Oslo-Trondheim",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_SVG-BGO",
-      "name": "Stavanger-Bergen",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_SVG-TRD",
-      "name": "Stavanger-Trondheim",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:SK_TRD-TOS",
-      "name": "Trondheim-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_ALF-VDS",
-      "name": "Alta-Vadsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_ANX-TOS",
-      "name": "Andenes-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-AES",
-      "name": "Bergen-Ålesund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-BOO",
-      "name": "Bergen-Bodø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-EVE",
-      "name": "Bergen-Harstad/Narvik",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-FRO",
-      "name": "Bergen-Florø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-HAU",
-      "name": "Bergen-Haugesund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-HOV",
-      "name": "Bergen-Ørsta/Volda",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-KRS",
-      "name": "Bergen-Kristiansand",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-KSU",
-      "name": "Bergen-Kristiansund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-MOL",
-      "name": "Bergen-Molde",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-SVG",
-      "name": "Bergen-Stavanger",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-TOS",
-      "name": "Bergen-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-TRD",
-      "name": "Bergen-Trondheim",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BGO-TRF",
-      "name": "Bergen-Sandefjord",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BOO-ANX",
-      "name": "Bodø-Andenes",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BOO-BNN",
-      "name": "Bodø-Brønnøysund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BOO-BOO",
-      "name": "Bodø-Bodø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BOO-LKN",
-      "name": "Bodø-Leknes",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BOO-MJF",
-      "name": "Bodø-Mosjøen",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BOO-MQN",
-      "name": "Bodø-Mo i Rana",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BOO-SKN",
-      "name": "Bodø-Stokmarknes",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BOO-SSJ",
-      "name": "Bodø-Sandnessjøen",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BOO-SVJ",
-      "name": "Bodø-Svolvær",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BOO-TOS",
-      "name": "Bodø-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_BOO-TRD",
-      "name": "Bodø-Trondheim",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_HAA-TOS",
-      "name": "Hasvik-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_KKN-TOS",
-      "name": "Kirkenes-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_KKN-VAW",
-      "name": "Kirkenes-Vardø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_LKL-TOS",
-      "name": "Lakselv-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_OSL-AES",
-      "name": "Oslo-Ålesund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_OSL-BGO",
-      "name": "Oslo-Bergen",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_OSL-BNN",
-      "name": "Oslo-Brønnøysund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_OSL-BOO",
-      "name": "Oslo-Bodø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_OSL-FDE",
-      "name": "Oslo-Førde",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_OSL-HOV",
-      "name": "Oslo-Ørsta/Volda",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_OSL-OSL",
-      "name": "Oslo-Oslo",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_OSL-SDN",
-      "name": "Oslo-Sandane",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_OSL-SOG",
-      "name": "Oslo-Sogndal",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_OSL-TOS",
-      "name": "Oslo-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_OSL-TRD",
-      "name": "Oslo-Trondheim",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_SKN-TOS",
-      "name": "Stokmarknes-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_SVG-TRD",
-      "name": "Stavanger-Trondheim",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_SVG-TRF",
-      "name": "Stavanger-Sandefjord",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TOS-ALF",
-      "name": "Tromsø-Alta",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TOS-HFT",
-      "name": "Tromsø-Hammerfest",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TOS-LKN",
-      "name": "Tromsø-Leknes",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TOS-SOJ",
-      "name": "Tromsø-Sørkjosen",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TOS-TOS",
-      "name": "Tromsø-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TOS-VAW",
-      "name": "Tromsø-Vardø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TOS-VDS",
-      "name": "Tromsø-Vadsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TRD-AES",
-      "name": "Trondheim-Ålesund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TRD-BNN",
-      "name": "Trondheim-Brønnøysund",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TRD-EVE",
-      "name": "Trondheim-Harstad/Narvik",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TRD-MJF",
-      "name": "Trondheim-Mosjøen",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TRD-MQN",
-      "name": "Trondheim-Mo i Rana",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TRD-OSY",
-      "name": "Trondheim-Namsos",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TRD-RVK",
-      "name": "Trondheim-Rørvik",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TRD-SSJ",
-      "name": "Trondheim-Sandnessjøen",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TRD-TOS",
-      "name": "Trondheim-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TRD-TRF",
-      "name": "Trondheim-Sandefjord",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_TRF-TOS",
-      "name": "Sandefjord-Tromsø",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_VDS-KKN",
-      "name": "Vadsø-Kirkenes",
-      "publicCode": null
-    },
-    {
-      "id": "AVI:Line:WF_VDS-VAW",
-      "name": "Vadsø-Vardø",
-      "publicCode": null
-    },
-    {
       "id": "NOR:Line:12_3701",
       "name": "Brønnøysund-Grong/Namsos",
       "publicCode": "23-701"
@@ -19991,20 +19366,11 @@
       "name": "Askvoll-Dale",
       "publicCode": "220"
     },
-    {
-      "id": "SAM:Line:9011012080400000",
-      "name": "Ø Göteborg-Halmstad-Helsingborg-Malmö-Købe",
-      "publicCode": null
-    },
+  
     {
       "id": "SKY:Line:221",
       "name": "Dale-Folkestad-Rysjedalsvika",
       "publicCode": "221"
-    },
-    {
-      "id": "SAM:Line:9011012080600000",
-      "name": "Ø Insatsturer Helsingborg - Malmö - København",
-      "publicCode": null
     },
     {
       "id": "SKY:Line:222",
@@ -20012,19 +19378,9 @@
       "publicCode": "222"
     },
     {
-      "id": "SAM:Line:9011012080800000",
-      "name": "Ø Insatståg Göteborg - Halmstad",
-      "publicCode": null
-    },
-    {
       "id": "SKY:Line:223",
       "name": "Dale-Folkestad",
       "publicCode": "223"
-    },
-    {
-      "id": "SAM:Line:9011012680800000",
-      "name": "Ers.buss Göteborg - Halmstad",
-      "publicCode": null
     },
     {
       "id": "SKY:Line:224",
