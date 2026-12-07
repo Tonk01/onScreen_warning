@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Alert } from "@/types/alert";
 import { Line, LinesResponse } from "@/types/lines";
 
@@ -48,16 +48,25 @@ function getAffectedLines(alert: Alert): string[] {
 
 /* Variables  */
 export default function Home() {
+
+      /* Alert & View variables */ 
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const [expandedAlertId, setExpandedAlertId] = useState<string | null>(null);
   const [view, setView]  = useState<"active" | "dismissed">("active");
   const [dismissedAlertIds, setDismissedAlerts] = useState<string[]>([]);
+
+    /* Storage variables */
   const [storageLoaded, setStorageLoaded] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
+
+    /* Loading variables */
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showLoading, setShowLoading] = useState(false);
+
+    /* Lines variables */
   const [lines, setLines] = useState<Line[]>([]);
+  const [lineSearch, setLineSearch] = useState("");
 
 /* Load dismissed alerts */
   useEffect(() => {
@@ -139,11 +148,38 @@ useEffect(() => {
   }
 
 /* Filter alerts */
-
   const activeAlerts = alerts.filter((alert) => !dismissedAlertIds.includes(alert.id));
   const dismissedAlerts = alerts.filter((alert) => dismissedAlertIds.includes(alert.id));
 
   const displayedAlerts = view === "active" ? activeAlerts : dismissedAlerts;
+
+/* Progressive line search */
+const filteredLines = useMemo(() => {
+  const query = lineSearch.trim().toLowerCase();
+  
+  if (!query) {
+    return [];
+  }
+
+  return lines
+  .filter((line) => {
+    return line.publicCode.toLowerCase().startsWith(query)
+  })
+  .sort((a, b) => {
+    const aExact = a.publicCode.toLowerCase() === query;
+    const bExact = b.publicCode.toLowerCase() === query;
+    
+    if (aExact !== bExact) {
+      return aExact ? -1 : 1;
+    }
+
+    return (
+      a.publicCode.localeCompare(b.publicCode, "nb", {
+        numeric: true,
+      }) || a.name.localeCompare(b.name, "nb")
+    ); 
+  });
+}, [lines, lineSearch]);
 
 /* Main page */
   return (
@@ -180,6 +216,24 @@ useEffect(() => {
           {view === "active" ? "Ingen aktive trafikkmeldinger" : "Ingen avviste trafikkmeldinger."}
         </p>
        )}
+
+       <input
+       type="text"
+       placeholder="Søk etter linje..."
+       value={lineSearch}
+       onChange={(e) => setLineSearch(e.target.value)}
+       aria-label="Søk etter linje"
+       />
+
+      <div>
+        {filteredLines.map((lines) => (
+          <div key={lines.id}>
+            <strong>{lines.publicCode}</strong> - {lines.name}
+          </div>
+        ))}
+        </div>
+
+       <p>Antall treff: {filteredLines.length} </p>
 
         {displayedAlerts.map((alert) => {
           const lines = [...new Set(getAffectedLines(alert))];
@@ -239,7 +293,6 @@ useEffect(() => {
                   )}
                 </div>
               )}
-
             </article>
           );
         })}
