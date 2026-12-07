@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Alert } from "@/types/alert";
-import { format } from "path";
+import { Line, LinesResponse } from "@/types/lines";
 
 /* Helper functions */
 function formatDateTime(value: string | null): string {
@@ -57,6 +57,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showLoading, setShowLoading] = useState(false);
+  const [lines, setLines] = useState<Line[]>([]);
 
 /* Load dismissed alerts */
   useEffect(() => {
@@ -108,6 +109,23 @@ export default function Home() {
   })
     .then((data) => setAlerts(data));
   }, []);
+
+useEffect(() => {
+  fetch("http://127.0.0.1:8000/lines")
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error("Failed to fetch lines");
+    }
+
+    return response.json();
+  })
+  .then((data: LinesResponse) => {
+    setLines(data.lines);
+  })
+  .catch((error) => {
+    console.error("Error fetching lines:", error);
+  });
+}, []);
 
 /* Alert actions */
   function dismissAlerts(alertId: string) {
