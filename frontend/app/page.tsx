@@ -67,6 +67,7 @@ export default function Home() {
     /* Lines variables */
   const [lines, setLines] = useState<Line[]>([]);
   const [lineSearch, setLineSearch] = useState("");
+  const [favoriteLines, setFavoriteLines] = useState<string[]>([]);
 
 /* Load dismissed alerts */
   useEffect(() => {
@@ -181,6 +182,24 @@ const filteredLines = useMemo(() => {
   });
 }, [lines, lineSearch]);
 
+/* Toggle favorite line */
+const toggleFavorite = (lineId: string) => {
+  setFavoriteLines((previous) => {
+    if (previous.includes(lineId)) {
+      return previous.filter((id) => id !== lineId)
+    }
+
+    return [...previous, lineId];
+  });
+};
+
+/* Retrives favorite line objects */
+const favoriteLinedetails = useMemo(() => {
+  return lines.filter((line) => {
+    favoriteLines.includes(line.id)
+  });
+}, [lines, favoriteLines]);
+
 /* Main page */
   return (
       <main>
@@ -225,15 +244,49 @@ const filteredLines = useMemo(() => {
        aria-label="Søk etter linje"
        />
 
+
+      {/* line search results */}
       <div>
-        {filteredLines.map((lines) => (
-          <div key={lines.id}>
-            <strong>{lines.publicCode}</strong> - {lines.name}
+        {filteredLines.map((line) => (
+          <div key={line.id}>
+            <strong>{line.publicCode}</strong> - {line.name}
+
+            <button
+              type="button"
+              onClick={() => toggleFavorite(line.id)}
+              aria-pressed = {favoriteLines.includes(line.id)}
+              aria-label = {favoriteLines.includes(line.id) ? "Fjern favoritt" : "Legg til favoritt"}
+            >
+              {favoriteLines.includes(line.id) ? "★" : "☆"}
+            </button>
           </div>
         ))}
-        </div>
+        <p>Antall treff: {filteredLines.length} </p>
+      </div>
 
-       <p>Antall treff: {filteredLines.length} </p>
+      
+      {/* Favorite lines */}
+      <div>
+        <h2> Favoritt linjer ({favoriteLines.length}) </h2>
+
+        {favoriteLinedetails.length === 0 && (
+          <p> Ingen favorittlinjer valgt</p>
+        )}
+
+        {favoriteLinedetails.map((line) => (
+          <div key={line.id}>
+            <strong>{line.publicCode}</strong> - {line.name}
+
+            <button
+              type="button"
+              onClick={() => toggleFavorite(line.id)}
+              aria-label = {`Fjern ${line.publicCode} ${line.name} fra favoritter`}
+            >
+              ★
+            </button>
+          </div>
+        ))}
+      </div>
 
         {displayedAlerts.map((alert) => {
           const lines = [...new Set(getAffectedLines(alert))];
@@ -244,7 +297,6 @@ const filteredLines = useMemo(() => {
             <article className="alert-card" key={alert.id}>
 
               {/* Compact card */}
-
               <button
               className="alert-card-header"
               type="button"
