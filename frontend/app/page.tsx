@@ -196,10 +196,9 @@ const toggleFavorite = (lineId: string) => {
 };
 
 /* Retrives favorite line objects */
-const favoriteLinedetails = useMemo(() => {
-  return lines.filter((line) => {
-    favoriteLines.includes(line.id)
-  });
+const favoriteLineDetails = useMemo(() => {
+  return lines.filter((line) => favoriteLines.includes(line.id))
+  .sort((a, b) => a.publicCode.localeCompare(b.publicCode, "nb", { numeric: true}) || a.name.localeCompare(b.name, "nb"));
 }, [lines, favoriteLines]);
 
 /* Load favorite lines from localStorage */
@@ -300,16 +299,15 @@ useEffect(() => {
         <p>Antall treff: {filteredLines.length} </p>
       </div>
 
-      
       {/* Favorite lines */}
       <div>
-        <h2> Favoritt linjer ({favoriteLines.length}) </h2>
+        <h2> Mine Favoritt linjer ({favoriteLineDetails.length}) </h2>
 
-        {favoriteLinedetails.length === 0 && (
+        {favoriteLineDetails.length === 0 && (
           <p> Ingen favorittlinjer valgt</p>
         )}
 
-        {favoriteLinedetails.map((line) => (
+        {favoriteLineDetails.map((line) => (
           <div key={line.id}>
             <strong>{line.publicCode}</strong> - {line.name}
 
