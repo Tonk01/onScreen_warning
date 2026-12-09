@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { Alert } from "@/types/alert";
 import { Line, LinesResponse } from "@/types/lines";
+import { startListeningForInstantNavigationCookie } from "next/dist/client/components/segment-cache/navigation-testing-lock";
 
 /* Helper functions */
 function formatDateTime(value: string | null): string {
@@ -68,6 +69,7 @@ export default function Home() {
   const [lines, setLines] = useState<Line[]>([]);
   const [lineSearch, setLineSearch] = useState("");
   const [favoriteLines, setFavoriteLines] = useState<string[]>([]);
+  const [favoritesLoaded, setFavoritesLoaded] = useState(false);
 
 /* Load dismissed alerts */
   useEffect(() => {
@@ -199,6 +201,40 @@ const favoriteLinedetails = useMemo(() => {
     favoriteLines.includes(line.id)
   });
 }, [lines, favoriteLines]);
+
+/* Load favorite lines from localStorage */
+useEffect(() => {
+  try {
+    const storedFavorites = localStorage.getItem("favoriteLines");
+
+    if (storedFavorites) {
+      const parsed = JSON.parse(storedFavorites);
+
+      if (
+        Array.isArray(parsed) && parsed.every((id) => typeof id === "string")) {
+          setFavoriteLines(parsed);
+        }
+    }
+  } catch (error) {
+    console.error("Failed to load favorites", error);
+  } finally {
+    setFavoritesLoaded(true);
+  }
+}, []);
+
+/* Persist favorite lines */
+useEffect(() => {
+  if (!favoritesLoaded) {
+    return;
+  }
+
+  try {
+    localStorage.setItem("favoriteLines", JSON.stringify(favoriteLines));
+  } catch (error) {
+    console.error("Failed to save favorites", error);
+  }
+}, [favoriteLines, favoritesLoaded]);
+
 
 /* Main page */
   return (
