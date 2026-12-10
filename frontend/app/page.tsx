@@ -3,7 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { Alert } from "@/types/alert";
 import { Line, LinesResponse } from "@/types/lines";
-import { startListeningForInstantNavigationCookie } from "next/dist/client/components/segment-cache/navigation-testing-lock";
+import LineSidebar from "@/components/LineSidebar";
 
 /* Helper functions */
 function formatDateTime(value: string | null): string {
@@ -24,8 +24,8 @@ function formatDateTime(value: string | null): string {
 function getAffectedLines(alert: Alert): string[] {
   if (alert.affects.lines.length > 0) {
     return [
-        ...new Set(
-          alert.affects.lines.map((line) => line.split(":").pop())
+      ...new Set(
+        alert.affects.lines.map((line) => line.split(":").pop())
           .filter((line): line is string => Boolean(line))
       ),
     ];
@@ -41,37 +41,36 @@ function getAffectedLines(alert: Alert): string[] {
         }
 
         return journeyId.split("-")[0];
-        })
+      })
         .filter((line): line is string => Boolean(line))
-      ),
-    ];
-  }
+    ),
+  ];
+}
 
 /* Variables  */
 export default function Home() {
 
-      /* Alert & View variables */ 
+  /* Alert & View variables */
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const [expandedAlertId, setExpandedAlertId] = useState<string | null>(null);
-  const [view, setView]  = useState<"active" | "dismissed">("active");
+  const [view, setView] = useState<"active" | "dismissed">("active");
   const [dismissedAlertIds, setDismissedAlerts] = useState<string[]>([]);
 
-    /* Storage variables */
+  /* Storage variables */
   const [storageLoaded, setStorageLoaded] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
 
-    /* Loading variables */
+  /* Loading variables */
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showLoading, setShowLoading] = useState(false);
 
-    /* Lines variables */
+  /* Lines variables */
   const [lines, setLines] = useState<Line[]>([]);
-  const [lineSearch, setLineSearch] = useState("");
   const [favoriteLines, setFavoriteLines] = useState<string[]>([]);
   const [favoritesLoaded, setFavoritesLoaded] = useState(false);
 
-/* Load dismissed alerts */
+  /* Load dismissed alerts */
   useEffect(() => {
     const storedDismissed = localStorage.getItem("dismissedAlerts");
 
@@ -90,6 +89,16 @@ export default function Home() {
     setStorageLoaded(true);
   }, []);
 
+
+  /* Save dismissed alerts */
+  useEffect(() => {
+    if (!storageLoaded) {
+      return;
+    }
+    localStorage.setItem("dismissedAlerts", JSON.stringify(dismissedAlertIds));
+  }, [dismissedAlertIds, storageLoaded]);
+
+  /* delay loading indicator */
   useEffect(() => {
     if (!loading || alerts.length > 0) {
       setShowLoading(false);
@@ -102,44 +111,36 @@ export default function Home() {
     return () => clearTimeout(timeout);
   }, [loading, alerts.length]);
 
-/* Save dismissed alerts */
- useEffect(() => {
-  if (!storageLoaded) {
-    return;
-  }
-  localStorage.setItem("dismissedAlerts", JSON.stringify(dismissedAlertIds));
- }, [dismissedAlertIds, storageLoaded]);
-
-/* Fetch alerts */
+  /* Fetch alerts */
   useEffect(() => {
     fetch("http://127.0.0.1:8000/alerts")
-    .then((response) => {
-      const lastModified = response.headers.get("Last-Modified");
+      .then((response) => {
+        const lastModified = response.headers.get("Last-Modified");
 
-      setLastUpdated(lastModified);
-      return response.json();
-  })
-    .then((data) => setAlerts(data));
+        setLastUpdated(lastModified);
+        return response.json();
+      })
+      .then((data) => setAlerts(data));
   }, []);
 
-useEffect(() => {
-  fetch("http://127.0.0.1:8000/lines")
-  .then((response) => {
-    if (!response.ok) {
-      throw new Error("Failed to fetch lines");
-    }
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/lines")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch lines");
+        }
 
-    return response.json();
-  })
-  .then((data: LinesResponse) => {
-    setLines(data.lines);
-  })
-  .catch((error) => {
-    console.error("Error fetching lines:", error);
-  });
-}, []);
+        return response.json();
+      })
+      .then((data: LinesResponse) => {
+        setLines(data.lines);
+      })
+      .catch((error) => {
+        console.error("Error fetching lines:", error);
+      });
+  }, []);
 
-/* Alert actions */
+  /* Alert actions */
   function dismissAlerts(alertId: string) {
     setDismissedAlerts((current) => [...current, alertId]);
     setExpandedAlertId(null);
@@ -150,111 +151,86 @@ useEffect(() => {
     setExpandedAlertId(null);
   }
 
-/* Filter alerts */
+  /* Filter alerts */
   const activeAlerts = alerts.filter((alert) => !dismissedAlertIds.includes(alert.id));
   const dismissedAlerts = alerts.filter((alert) => dismissedAlertIds.includes(alert.id));
 
   const displayedAlerts = view === "active" ? activeAlerts : dismissedAlerts;
 
-/* Progressive line search */
-const filteredLines = useMemo(() => {
-  const query = lineSearch.trim().toLowerCase();
-  
-  if (!query) {
-    return [];
-  }
 
-  return lines
-  .filter((line) => {
-    return line.publicCode.toLowerCase().startsWith(query)
-  })
-  .sort((a, b) => {
-    const aExact = a.publicCode.toLowerCase() === query;
-    const bExact = b.publicCode.toLowerCase() === query;
-    
-    if (aExact !== bExact) {
-      return aExact ? -1 : 1;
-    }
+  /* Load favorite lines from localStorage */
+  useEffect(() => {
+    try {
+      const storedFavorites = localStorage.getItem("favoriteLines");
 
-    return (
-      a.publicCode.localeCompare(b.publicCode, "nb", {
-        numeric: true,
-      }) || a.name.localeCompare(b.name, "nb")
-    ); 
-  });
-}, [lines, lineSearch]);
+      if (storedFavorites) {
+        const parsed = JSON.parse(storedFavorites);
 
-/* Toggle favorite line */
-const toggleFavorite = (lineId: string) => {
-  setFavoriteLines((previous) => {
-    if (previous.includes(lineId)) {
-      return previous.filter((id) => id !== lineId)
-    }
-
-    return [...previous, lineId];
-  });
-};
-
-/* Retrives favorite line objects */
-const favoriteLineDetails = useMemo(() => {
-  return lines.filter((line) => favoriteLines.includes(line.id))
-  .sort((a, b) => a.publicCode.localeCompare(b.publicCode, "nb", { numeric: true}) || a.name.localeCompare(b.name, "nb"));
-}, [lines, favoriteLines]);
-
-/* Load favorite lines from localStorage */
-useEffect(() => {
-  try {
-    const storedFavorites = localStorage.getItem("favoriteLines");
-
-    if (storedFavorites) {
-      const parsed = JSON.parse(storedFavorites);
-
-      if (
-        Array.isArray(parsed) && parsed.every((id) => typeof id === "string")) {
+        if (
+          Array.isArray(parsed) && parsed.every((id) => typeof id === "string")) {
           setFavoriteLines(parsed);
         }
+      }
+    } catch (error) {
+      console.error("Failed to load favorites", error);
+    } finally {
+      setFavoritesLoaded(true);
     }
-  } catch (error) {
-    console.error("Failed to load favorites", error);
-  } finally {
-    setFavoritesLoaded(true);
-  }
-}, []);
+  }, []);
 
-/* Persist favorite lines */
-useEffect(() => {
-  if (!favoritesLoaded) {
-    return;
-  }
+  /* Persist favorite lines */
+  useEffect(() => {
+    if (!favoritesLoaded) {
+      return;
+    }
 
-  try {
-    localStorage.setItem("favoriteLines", JSON.stringify(favoriteLines));
-  } catch (error) {
-    console.error("Failed to save favorites", error);
-  }
-}, [favoriteLines, favoritesLoaded]);
+    try {
+      localStorage.setItem("favoriteLines", JSON.stringify(favoriteLines));
+    } catch (error) {
+      console.error("Failed to save favorites", error);
+    }
+  }, [favoriteLines, favoritesLoaded]);
 
+  /* Toggle favorite line */
+  const toggleFavorite = (lineId: string) => {
+    setFavoriteLines((previous) => {
+      if (previous.includes(lineId)) {
+        return previous.filter((id) => id !== lineId)
+      }
 
-/* Main page */
+      return [...previous, lineId];
+    });
+  };
+
+  /* Main page */
   return (
-      <main>
-        <h1> OnScreen </h1>
+    <main>
+      <h1> OnScreen </h1>
 
+      {/* Line search and favorites */}
+      <LineSidebar
+        lines={lines}
+        favoriteLines={favoriteLines}
+        toggleFavorite={toggleFavorite}
+      />
+
+      {/* Alert view */}
+      <section>
         {lastUpdated && (
           <p>
-           Sist oppdatert: {formatDateTime(lastUpdated)}
+            Sist oppdatert: {formatDateTime(lastUpdated)}
           </p>
         )}
-      
+
         <div className="view-switcher">
-          <button 
+          <button
             type="button"
             className={view === "active" ? "selected" : ""}
-              onClick={() => setView("active")}>
-              Aktive meldinger
+            onClick={() => setView("active")}>
+            Aktive meldinger
           </button>
 
-          <button 
+          <button
             type="button"
             className={view === "dismissed" ? "selected" : ""}
             onClick={() => setView("dismissed")}>
@@ -262,69 +238,17 @@ useEffect(() => {
           </button>
         </div>
 
-       {showLoading && <p> Henter trafikkmeldinger... </p>}
-       {error && <p role="alert">{error}</p>}
+        {showLoading && <p> Henter trafikkmeldinger... </p>}
+        {error && <p role="alert">{error}</p>}
 
-       {!loading && !error && displayedAlerts.length === 0 && (
-        <p>
-          {view === "active" ? "Ingen aktive trafikkmeldinger" : "Ingen avviste trafikkmeldinger."}
-        </p>
-       )}
-
-       <input
-       type="text"
-       placeholder="Søk etter linje..."
-       value={lineSearch}
-       onChange={(e) => setLineSearch(e.target.value)}
-       aria-label="Søk etter linje"
-       />
-
-
-      {/* line search results */}
-      <div>
-        {filteredLines.map((line) => (
-          <div key={line.id}>
-            <strong>{line.publicCode}</strong> - {line.name}
-
-            <button
-              type="button"
-              onClick={() => toggleFavorite(line.id)}
-              aria-pressed = {favoriteLines.includes(line.id)}
-              aria-label = {favoriteLines.includes(line.id) ? "Fjern favoritt" : "Legg til favoritt"}
-            >
-              {favoriteLines.includes(line.id) ? "★" : "☆"}
-            </button>
-          </div>
-        ))}
-        <p>Antall treff: {filteredLines.length} </p>
-      </div>
-
-      {/* Favorite lines */}
-      <div>
-        <h2> Mine Favoritt linjer ({favoriteLineDetails.length}) </h2>
-
-        {favoriteLineDetails.length === 0 && (
-          <p> Ingen favorittlinjer valgt</p>
+        {!loading && !error && displayedAlerts.length === 0 && (
+          <p>
+            {view === "active" ? "Ingen aktive trafikkmeldinger" : "Ingen avviste trafikkmeldinger."}
+          </p>
         )}
-
-        {favoriteLineDetails.map((line) => (
-          <div key={line.id}>
-            <strong>{line.publicCode}</strong> - {line.name}
-
-            <button
-              type="button"
-              onClick={() => toggleFavorite(line.id)}
-              aria-label = {`Fjern ${line.publicCode} ${line.name} fra favoritter`}
-            >
-              ★
-            </button>
-          </div>
-        ))}
-      </div>
 
         {displayedAlerts.map((alert) => {
           const lines = [...new Set(getAffectedLines(alert))];
-          const message = alert.description || alert.summary;
           const isExpanded = expandedAlertId === alert.id;
 
           return (
@@ -332,10 +256,10 @@ useEffect(() => {
 
               {/* Compact card */}
               <button
-              className="alert-card-header"
-              type="button"
-              aria-expanded={isExpanded} 
-              onClick={() => setExpandedAlertId(isExpanded ? null : alert.id)}
+                className="alert-card-header"
+                type="button"
+                aria-expanded={isExpanded}
+                onClick={() => setExpandedAlertId(isExpanded ? null : alert.id)}
               >
                 <div className="alert-card-info">
                   <p className="alert-lines">
@@ -365,14 +289,14 @@ useEffect(() => {
 
                   {view === "active" ? (
                     <button
-                    type="button"
-                    onClick={() => dismissAlerts(alert.id)}>
+                      type="button"
+                      onClick={() => dismissAlerts(alert.id)}>
                       Avvis melding
                     </button>
                   ) : (
                     <button
-                    type="button"
-                    onClick={() => restoreAlert(alert.id)}
+                      type="button"
+                      onClick={() => restoreAlert(alert.id)}
                     >
                       Gjenopprett melding
                     </button>
@@ -382,6 +306,7 @@ useEffect(() => {
             </article>
           );
         })}
-      </main>
+      </section>
+    </main>
   );
 }
