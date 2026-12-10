@@ -54,7 +54,7 @@ export default function LineSidebar({
 
 
     return (
-        <aside>
+        <aside className="line-sidebar">
 
             {/* line search input */}
             <input

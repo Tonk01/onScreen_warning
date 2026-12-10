@@ -207,106 +207,108 @@ export default function Home() {
     <main>
       <h1> OnScreen </h1>
 
-      {/* Line search and favorites */}
-      <LineSidebar
-        lines={lines}
-        favoriteLines={favoriteLines}
-        toggleFavorite={toggleFavorite}
-      />
+      <div className="dashboard-layout">
+        {/* Line search and favorites */}
+        <LineSidebar
+          lines={lines}
+          favoriteLines={favoriteLines}
+          toggleFavorite={toggleFavorite}
+        />
 
-      {/* Alert view */}
-      <section>
-        {lastUpdated && (
-          <p>
-            Sist oppdatert: {formatDateTime(lastUpdated)}
-          </p>
-        )}
+        {/* Alert view */}
+        <section className="alert-view">
+          {lastUpdated && (
+            <p>
+              Sist oppdatert: {formatDateTime(lastUpdated)}
+            </p>
+          )}
 
-        <div className="view-switcher">
-          <button
-            type="button"
-            className={view === "active" ? "selected" : ""}
-            onClick={() => setView("active")}>
-            Aktive meldinger
-          </button>
+          <div className="view-switcher">
+            <button
+              type="button"
+              className={view === "active" ? "selected" : ""}
+              onClick={() => setView("active")}>
+              Aktive meldinger
+            </button>
 
-          <button
-            type="button"
-            className={view === "dismissed" ? "selected" : ""}
-            onClick={() => setView("dismissed")}>
-            Aviste meldinger
-          </button>
-        </div>
+            <button
+              type="button"
+              className={view === "dismissed" ? "selected" : ""}
+              onClick={() => setView("dismissed")}>
+              Aviste meldinger
+            </button>
+          </div>
 
-        {showLoading && <p> Henter trafikkmeldinger... </p>}
-        {error && <p role="alert">{error}</p>}
+          {showLoading && <p> Henter trafikkmeldinger... </p>}
+          {error && <p role="alert">{error}</p>}
 
-        {!loading && !error && displayedAlerts.length === 0 && (
-          <p>
-            {view === "active" ? "Ingen aktive trafikkmeldinger" : "Ingen avviste trafikkmeldinger."}
-          </p>
-        )}
+          {!loading && !error && displayedAlerts.length === 0 && (
+            <p>
+              {view === "active" ? "Ingen aktive trafikkmeldinger" : "Ingen avviste trafikkmeldinger."}
+            </p>
+          )}
 
-        {displayedAlerts.map((alert) => {
-          const lines = [...new Set(getAffectedLines(alert))];
-          const isExpanded = expandedAlertId === alert.id;
+          {displayedAlerts.map((alert) => {
+            const lines = [...new Set(getAffectedLines(alert))];
+            const isExpanded = expandedAlertId === alert.id;
 
-          return (
-            <article className="alert-card" key={alert.id}>
+            return (
+              <article className="alert-card" key={alert.id}>
 
-              {/* Compact card */}
-              <button
-                className="alert-card-header"
-                type="button"
-                aria-expanded={isExpanded}
-                onClick={() => setExpandedAlertId(isExpanded ? null : alert.id)}
-              >
-                <div className="alert-card-info">
-                  <p className="alert-lines">
-                    {lines.length > 0 ? `Linje: ${lines.join(", ")}` : "Linje ikke oppgitt"}
-                  </p>
+                {/* Compact card */}
+                <button
+                  className="alert-card-header"
+                  type="button"
+                  aria-expanded={isExpanded}
+                  onClick={() => setExpandedAlertId(isExpanded ? null : alert.id)}
+                >
+                  <div className="alert-card-info">
+                    <p className="alert-lines">
+                      {lines.length > 0 ? `Linje: ${lines.join(", ")}` : "Linje ikke oppgitt"}
+                    </p>
 
-                  <p className="alert-date">
-                    {formatDateTime(alert.start_time)}
-                    {" ー "}
-                    {alert.end_time ? formatDateTime(alert.end_time) : "Intil videre"}
-                  </p>
-                </div>
+                    <p className="alert-date">
+                      {formatDateTime(alert.start_time)}
+                      {" ー "}
+                      {alert.end_time ? formatDateTime(alert.end_time) : "Intil videre"}
+                    </p>
+                  </div>
 
-                <span className="alert-expand">
-                  {isExpanded ? "Vis mindre ▲" : "Mer informasjon ▼"}
-                </span>
-              </button>
+                  <span className="alert-expand">
+                    {isExpanded ? "Vis mindre ▲" : "Mer informasjon ▼"}
+                  </span>
+                </button>
 
-              {/* Expanded content */}
-              {isExpanded && (
-                <div className="alert-details">
-                  <h3> {alert.summary || "Trafikkmelding"}</h3>
+                {/* Expanded content */}
+                {isExpanded && (
+                  <div className="alert-details">
+                    <h3> {alert.summary || "Trafikkmelding"}</h3>
 
-                  <p>
-                    {alert.description || "Ingen beskrivelse tingjengelig"}
-                  </p>
+                    <p>
+                      {alert.description || "Ingen beskrivelse tingjengelig"}
+                    </p>
 
-                  {view === "active" ? (
-                    <button
-                      type="button"
-                      onClick={() => dismissAlerts(alert.id)}>
-                      Avvis melding
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => restoreAlert(alert.id)}
-                    >
-                      Gjenopprett melding
-                    </button>
-                  )}
-                </div>
-              )}
-            </article>
-          );
-        })}
-      </section>
+                    {view === "active" ? (
+                      <button
+                        type="button"
+                        onClick={() => dismissAlerts(alert.id)}>
+                        Avvis melding
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => restoreAlert(alert.id)}
+                      >
+                        Gjenopprett melding
+                      </button>
+                    )}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </section>
+      </div>
     </main>
   );
 }
