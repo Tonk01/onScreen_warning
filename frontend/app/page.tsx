@@ -53,7 +53,7 @@ export default function Home() {
   /* Alert & View variables */
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const [expandedAlertId, setExpandedAlertId] = useState<string | null>(null);
-  const [view, setView] = useState<"active" | "dismissed">("active");
+  const [view, setView] = useState<"favorites" | "active" | "dismissed">("active");
   const [dismissedAlertIds, setDismissedAlerts] = useState<string[]>([]);
 
   /* Storage variables */
@@ -224,6 +224,14 @@ export default function Home() {
           )}
 
           <div className="view-switcher">
+
+            <button
+              type="button"
+              className={view === "favorites" ? "selected" : ""}
+              onClick={() => setView("favorites")}>
+              Mine ★ Meldinger
+            </button>
+
             <button
               type="button"
               className={view === "active" ? "selected" : ""}
