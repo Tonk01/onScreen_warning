@@ -154,8 +154,16 @@ export default function Home() {
   /* Filter alerts */
   const activeAlerts = alerts.filter((alert) => !dismissedAlertIds.includes(alert.id));
   const dismissedAlerts = alerts.filter((alert) => dismissedAlertIds.includes(alert.id));
+  const favoriteAlerts = activeAlerts.filter((alert) => 
+    alert.affects.lines.some((lineId) => 
+      favoriteLines.includes(lineId)
+    )
+  );
 
-  const displayedAlerts = view === "active" ? activeAlerts : dismissedAlerts;
+  const displayedAlerts = 
+    view === "favorites" ? favoriteAlerts 
+    : view === "active" 
+    ? activeAlerts : dismissedAlerts;
 
 
   /* Load favorite lines from localStorage */
@@ -229,7 +237,7 @@ export default function Home() {
               type="button"
               className={view === "favorites" ? "selected" : ""}
               onClick={() => setView("favorites")}>
-              Mine ★ Meldinger
+              Mine ★ meldinger
             </button>
 
             <button
@@ -243,7 +251,7 @@ export default function Home() {
               type="button"
               className={view === "dismissed" ? "selected" : ""}
               onClick={() => setView("dismissed")}>
-              Aviste meldinger
+              Avviste meldinger
             </button>
           </div>
 
@@ -252,7 +260,9 @@ export default function Home() {
 
           {!loading && !error && displayedAlerts.length === 0 && (
             <p>
-              {view === "active" ? "Ingen aktive trafikkmeldinger" : "Ingen avviste trafikkmeldinger."}
+              {view === "favorites" ? "Ingen meldinger for dine linjer" 
+              : view === "active" ? "Ingen aktive trafikkmeldinger" 
+              : "Ingen avviste trafikkmeldinger."}
             </p>
           )}
 
@@ -296,7 +306,7 @@ export default function Home() {
                       {alert.description || "Ingen beskrivelse tingjengelig"}
                     </p>
 
-                    {view === "active" ? (
+                    {view !== "dismissed" ? (
                       <button
                         type="button"
                         onClick={() => dismissAlerts(alert.id)}>

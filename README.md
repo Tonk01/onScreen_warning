@@ -7,11 +7,10 @@ Work in progress.
 The purpose of this project is to collect and aggregate service disruption alerts from multiple sources covering public transportation and road networks, providing a centralized location to view relevant disruptions
 
 ## TODO: 
-
-Potential UI changes & get second opinions  
+ 
+Add search bar for alerts.  
 Include Tram & Train alerts.  
-"Linje" searches  
-Favorite "Linje" to avoid spamming with unessecery alerts  
 Solve stop-only alerts to affected lines where there is no "linje" mentioned other than in description.  
+
 
 Future downloadable app & alert ping/notification
