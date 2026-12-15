@@ -55,6 +55,7 @@ export default function Home() {
   const [expandedAlertId, setExpandedAlertId] = useState<string | null>(null);
   const [view, setView] = useState<"favorites" | "active" | "dismissed">("active");
   const [dismissedAlertIds, setDismissedAlerts] = useState<string[]>([]);
+  const [alertSearch, setAlertSearch] = useState("");
 
   /* Storage variables */
   const [storageLoaded, setStorageLoaded] = useState(false);
@@ -165,6 +166,29 @@ export default function Home() {
     : view === "active" 
     ? activeAlerts : dismissedAlerts;
 
+    /* Alert search */
+    const filteredAlerts = useMemo(() => {
+      const query = alertSearch.trim().toLowerCase();
+
+      if(!query) {
+        return displayedAlerts;
+      }
+
+      return displayedAlerts.filter((alert) => {
+        const affectedLines = lines.filter((line) => 
+          alert.affects.lines.includes(line.id)
+        );
+
+        return (
+          alert.summary?.toLowerCase().includes(query) ||
+          alert.description?.toLowerCase().includes(query) ||
+          affectedLines.some((line) => line.publicCode.toLowerCase().startsWith(query)
+          ) ||
+          getAffectedLines(alert).some((code) => 
+          code.toLowerCase().startsWith(query))
+        );
+      });
+    }, [displayedAlerts, alertSearch, lines]);
 
   /* Load favorite lines from localStorage */
   useEffect(() => {
@@ -255,6 +279,15 @@ export default function Home() {
             </button>
           </div>
 
+          {/* Alert search */}
+          <input
+            type="text"
+            placeholder="Søk i trafikkmeldinger..."
+            value={alertSearch}
+            onChange={(e) => setAlertSearch(e.target.value)}
+            aria-label="Søk i trafikkmeldinger"          
+          />
+
           {showLoading && <p> Henter trafikkmeldinger... </p>}
           {error && <p role="alert">{error}</p>}
 
@@ -266,7 +299,7 @@ export default function Home() {
             </p>
           )}
 
-          {displayedAlerts.map((alert) => {
+          {filteredAlerts.map((alert) => {
             const lines = [...new Set(getAffectedLines(alert))];
             const isExpanded = expandedAlertId === alert.id;
 
