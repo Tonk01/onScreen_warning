@@ -114,14 +114,45 @@ export default function Home() {
 
   /* Fetch alerts */
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/alerts")
-      .then((response) => {
-        const lastModified = response.headers.get("Last-Modified");
+    let timeoutId: ReturnType<typeof setTimeout>;
+    const controller = new AbortController();
 
-        setLastUpdated(lastModified);
-        return response.json();
-      })
-      .then((data) => setAlerts(data));
+    async function fetchAlerts() {
+      try {
+        const response = await fetch("http://127.0.0.1:8000/alerts", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+      
+        if (!response.ok) {
+          throw new Error("Failed to fetch alerts");
+        }
+
+        const lastModified = response.headers.get("Last-Modified");
+        const data: Alert[] = await response.json();
+
+        if(!controller.signal.aborted) {
+          setAlerts(data);
+          setLastUpdated(lastModified);
+        }
+      } catch (error) {
+        if(!controller.signal.aborted) {
+          console.error("Error fetching alerts:", error);
+        }
+      } finally {
+        if(!controller.signal.aborted) {
+          setLoading(false);
+          timeoutId = setTimeout(fetchAlerts, 120000);
+        }
+      }
+    }
+
+    fetchAlerts();
+
+    return () => {
+      clearTimeout(timeoutId);
+      controller.abort();
+    };
   }, []);
 
   useEffect(() => {
