@@ -172,6 +172,17 @@ export default function Home() {
       });
   }, []);
 
+  /* Valid line IDs */
+  const validLineIds = useMemo(() => {
+    return new Set(lines.map((line) => line.id));
+  }, [lines]);
+
+  /* Validate favorite line IDs */
+  const validateFavoriteLines = useMemo(() => {
+    return favoriteLines.filter((id) => validLineIds.has(id));
+  }, [favoriteLines, validLineIds])
+
+
   /* Alert actions */
   function dismissAlerts(alertId: string) {
     setDismissedAlerts((current) => [...current, alertId]);
@@ -188,7 +199,7 @@ export default function Home() {
   const dismissedAlerts = alerts.filter((alert) => dismissedAlertIds.includes(alert.id));
   const favoriteAlerts = activeAlerts.filter((alert) => 
     alert.affects.lines.some((lineId) => 
-      favoriteLines.includes(lineId)
+      validateFavoriteLines.includes(lineId)
     )
   );
 
@@ -258,7 +269,11 @@ export default function Home() {
   const toggleFavorite = (lineId: string) => {
     setFavoriteLines((previous) => {
       if (previous.includes(lineId)) {
-        return previous.filter((id) => id !== lineId)
+        return previous.filter((id) => id !== lineId);
+      }
+
+      if (!validLineIds.has(lineId)) {
+        return previous
       }
 
       return [...previous, lineId];
@@ -274,7 +289,7 @@ export default function Home() {
         {/* Line search and favorites */}
         <LineSidebar
           lines={lines}
-          favoriteLines={favoriteLines}
+          favoriteLines={validateFavoriteLines}
           toggleFavorite={toggleFavorite}
         />
 
