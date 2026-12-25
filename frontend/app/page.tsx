@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { Alert } from "@/types/alert";
 import { Line, LinesResponse } from "@/types/lines";
 import LineSidebar from "@/components/LineSidebar";
@@ -47,6 +47,23 @@ function getAffectedLines(alert: Alert): string[] {
   ];
 }
 
+/* detect new alerts affecting favorite lines  */
+function getNewFavoriteAlerts(
+  previousAlerts: Alert[],
+  currentAlerts: Alert[],
+  favoriteLines: string[]
+): Alert[] {
+  const previousIds = new Set(previousAlerts.map((alert) => alert.id));
+
+  return currentAlerts.filter((alert) => 
+    alert.status === "open" && 
+    !previousIds.has(alert.id) && 
+    alert.affects.lines.some((lineId) => 
+      favoriteLines.includes(lineId)
+    )
+  );
+}
+
 /* Variables  */
 export default function Home() {
 
@@ -70,6 +87,11 @@ export default function Home() {
   const [lines, setLines] = useState<Line[]>([]);
   const [favoriteLines, setFavoriteLines] = useState<string[]>([]);
   const [favoritesLoaded, setFavoritesLoaded] = useState(false);
+
+  /* Notification tracking */
+  const previousAlertsRef = useRef<Alert[] | null>(null);
+  const [alertsLoaded, setAlertsLoaded] = useState(false);
+  const [linesLoaded, setLinesLoaded] = useState(false);
 
   /* Load dismissed alerts */
   useEffect(() => {
