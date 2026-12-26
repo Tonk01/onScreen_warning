@@ -90,6 +90,7 @@ export default function Home() {
 
   /* Notification tracking */
   const previousAlertsRef = useRef<Alert[] | null>(null);
+  const notifiedAlertRef = useRef<Set<String> | null>(null);
   const [alertsLoaded, setAlertsLoaded] = useState(false);
   const [linesLoaded, setLinesLoaded] = useState(false);
 
@@ -212,6 +213,28 @@ export default function Home() {
       return;
     }
 
+    /* Load notification history */
+    if (notifiedAlertRef.current === null) {
+      const ids = new Set<string>();
+
+      try {
+        const stored = localStorage.getItem("notifiedAlertIds");
+        const parsed = JSON.parse(stored || "[]");
+
+        if (Array.isArray(parsed)) {
+          parsed.forEach((id) => {
+            if (typeof id === "string") {
+              ids.add
+            }
+          })
+        }
+      } catch (error) {
+        console.error("Failed to load notification history", error)
+      }
+      notifiedAlertRef.current = ids;
+    }
+
+    /* establishing initial baseline */
     if (previousAlertsRef.current === null) {
       previousAlertsRef.current = alerts;
       return;
@@ -225,9 +248,23 @@ export default function Home() {
     
     previousAlertsRef.current = alerts;
 
-    if (newFavoriteAlerts.length > 0) {
+    /* preventing duplicate notifications */
+    const notifiedIds = notifiedAlertRef.current;
+
+    for (const alert of newFavoriteAlerts) {
+      if (notifiedIds.has(alert.id)) {
+        continue;
+      }
       console.log("New favorite alerts: ", newFavoriteAlerts);
+      notifiedIds.add(alert.id);
+
+      try {
+        localStorage.setItem("notifiedAlertIds", JSON.stringify([...notifiedIds]));
+      } catch (error) {
+        console.error("Failed to save notification history", error);
+      }
     }
+
   }, [alerts, validateFavoriteLines, alertsLoaded, linesLoaded, favoritesLoaded]);
 
 
