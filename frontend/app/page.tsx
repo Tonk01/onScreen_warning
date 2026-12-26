@@ -156,6 +156,7 @@ export default function Home() {
         if(!controller.signal.aborted) {
           setAlerts(data);
           setLastUpdated(lastModified);
+          setAlertsLoaded(true);
         }
       } catch (error) {
         if(!controller.signal.aborted) {
@@ -188,6 +189,7 @@ export default function Home() {
       })
       .then((data: LinesResponse) => {
         setLines(data.lines);
+        setLinesLoaded(true);
       })
       .catch((error) => {
         console.error("Error fetching lines:", error);
@@ -203,6 +205,30 @@ export default function Home() {
   const validateFavoriteLines = useMemo(() => {
     return favoriteLines.filter((id) => validLineIds.has(id));
   }, [favoriteLines, validLineIds])
+
+  /* Detect new favorite alerts */
+  useEffect(() => {
+    if (!alertsLoaded || !linesLoaded || !favoritesLoaded) {
+      return;
+    }
+
+    if (previousAlertsRef.current === null) {
+      previousAlertsRef.current = alerts;
+      return;
+    }
+
+    const newFavoriteAlerts = getNewFavoriteAlerts(
+      previousAlertsRef.current,
+      alerts,
+      validateFavoriteLines,
+    );
+    
+    previousAlertsRef.current = alerts;
+
+    if (newFavoriteAlerts.length > 0) {
+      console.log("New favorite alerts: ", newFavoriteAlerts);
+    }
+  }, [alerts, validateFavoriteLines, alertsLoaded, linesLoaded, favoritesLoaded]);
 
 
   /* Alert actions */
@@ -302,6 +328,38 @@ export default function Home() {
     });
   };
 
+  /* Temporary notification test */
+function testFavoriteNotification() {
+  const favoriteId = validateFavoriteLines[0];
+  const existingAlert = alerts[0];
+
+  if (!favoriteId || !existingAlert) {
+    console.log("Test requires a favorite and an existing alert.");
+    return;
+  }
+
+  const testAlert: Alert = {
+    ...existingAlert,
+    id: `id: "TEST:SituationNumber:001",`,
+    status: "open",
+    summary: "Test notification",
+    description: "Simulated alert for notification testing.",
+    affects: {
+      lines: [favoriteId],
+      stops: [],
+      journeys: [],
+    },
+  };
+
+  setAlerts((previous) => {
+  if (previous.some((alert) => alert.id === testAlert.id)) {
+    return previous;
+  }
+
+  return [...previous, testAlert];
+});
+}
+
   /* Main page */
   return (
     <main>
@@ -344,6 +402,10 @@ export default function Home() {
               className={view === "dismissed" ? "selected" : ""}
               onClick={() => setView("dismissed")}>
               Avviste meldinger
+            </button>
+
+            <button type="button" onClick={testFavoriteNotification}>
+              Test notification
             </button>
           </div>
 
